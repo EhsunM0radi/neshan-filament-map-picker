@@ -1,0 +1,83 @@
+.filament-neshan-map-container {
+	display: flex;
+	flex-direction: column;
+	gap: 1rem;
+	height: 100%;
+}
+
+.neshan-map {
+	width: 100%;
+	height: 600px;
+	border-radius: 0.5rem;
+	overflow: hidden;
+	box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
+}
+
+.map-controls {
+	display: flex;
+	flex-direction: column;
+	gap: 1rem;
+}
+
+.search-container {
+	position: relative;
+}
+
+.search-results {
+	position: absolute;
+	top: 100%;
+	left: 0;
+	right: 0;
+	background: white;
+	border: 1px solid #e5e7eb;
+	border-radius: 0.5rem;
+	margin-top: 0.25rem;
+	box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+	z-index: 1000;
+	max-height: 300px;
+	overflow-y: auto;
+}
+
+.search-result-item {
+	border-bottom: 1px solid #f3f4f6;
+}
+
+.search-result-item:last-child {
+	border-bottom: none;
+}
+
+.address-info {
+	animation: slideDown 0.3s ease-out;
+}
+
+.transit-info {
+	animation: slideDown 0.3s ease-out;
+}
+
+@keyframes slideDown {
+	from {
+		opacity: 0;
+		transform: translateY(-10px);
+	}
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}
+
+@media (min-width: 768px) {
+	.filament-neshan-map-container {
+		flex-direction: row;
+	}
+
+	.map-controls {
+		width: 350px;
+		flex-shrink: 0;
+	}
+
+	.neshan-map {
+		flex: 1;
+		height: 700px;
+	}
+}
+
